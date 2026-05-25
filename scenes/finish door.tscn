@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://u3klfppkkxvc"]
+
+[ext_resource type="Script" uid="uid://de4b5dvhjxur1" path="res://scripts/finish_door.gd" id="1_tu2pc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frdpx"]
+size = Vector2(63, 114)
+
+[node name="FinishDoor" type="Area2D" unique_id=303149335]
+script = ExtResource("1_tu2pc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2129904547]
+offset_left = -33.0
+offset_top = -57.0
+offset_right = 32.0
+offset_bottom = 59.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1462019491]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_frdpx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

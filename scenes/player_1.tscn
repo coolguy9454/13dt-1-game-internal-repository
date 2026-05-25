@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://jbb101ep7blc"]
+
+[ext_resource type="Script" uid="uid://dkbu3refl4nxn" path="res://scripts/player_1.gd" id="1_lj8jo"]
+
+[node name="Player_1" type="CharacterBody2D" unique_id=168636939]
+script = ExtResource("1_lj8jo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1180872817]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0, 0.7900772, 0.7900774, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=137572622]
+polygon = PackedVector2Array(20, 20, -20, 20, -20, -20, 20, -20)
