@@ -1,8 +1,8 @@
 extends Area2D
 
-@onready var spikes_warning_text = $SpikesWarningText
-@onready var player_1 = $/root/Level/Player_1
-@onready var player_2 = $/root/Level/Player_2
+@onready var spikes_warning_text: Node = $SpikesWarningText
+@onready var player_1: Node = $/root/Level_1/Player_1
+@onready var player_2: Node = $/root/Level_1/Player_2
 
 var player_num: int = 0
 

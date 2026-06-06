@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cdxnd7vascf7l"]
+
+[ext_resource type="Script" uid="uid://bersqfkfdw5gu" path="res://scripts/level_selector.gd" id="1_aeu7d"]
+
+[sub_resource type="SystemFont" id="SystemFont_2bpuc"]
+font_names = PackedStringArray("Pixelated Elegance")
+
+[sub_resource type="SystemFont" id="SystemFont_gkmvm"]
+font_names = PackedStringArray("Pixelated Elegance")
+
+[node name="LevelSelector" type="Control" unique_id=998316059]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aeu7d")
+
+[node name="Button" type="Button" parent="." unique_id=1298590347]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 144.0
+offset_right = 190.0
+offset_bottom = 261.0
+theme_override_fonts/font = SubResource("SystemFont_2bpuc")
+theme_override_font_sizes/font_size = 60
+text = "1"
+
+[node name="Label" type="Label" parent="." unique_id=508051053]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 53.0
+offset_right = 472.0
+offset_bottom = 110.0
+theme_override_fonts/font = SubResource("SystemFont_gkmvm")
+theme_override_font_sizes/font_size = 40
+text = "Level Selector!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

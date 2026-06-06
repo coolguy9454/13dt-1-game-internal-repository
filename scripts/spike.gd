@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var level: Node = $/root/Level
+@onready var level_1: Node = $/root/Level_1
 
 
 # Called when the node enters the scene tree for the first time.
@@ -14,4 +14,4 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	level.respawn_players()
+	level_1.respawn_players()

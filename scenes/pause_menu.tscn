@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://ct26xu3yi53hw"]
+
+[ext_resource type="Script" uid="uid://b2k1idgaqr3ci" path="res://scripts/pause_menu.gd" id="1_1a20v"]
+
+[sub_resource type="SystemFont" id="SystemFont_1a20v"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_4oqnl"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_vt16c"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_7qm55"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[node name="PauseMenu" type="Control" unique_id=26548760]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1a20v")
+
+[node name="PauseScreen" type="CanvasLayer" parent="." unique_id=568539324]
+visible = false
+
+[node name="Background" type="ColorRect" parent="PauseScreen" unique_id=971575496]
+offset_right = 1153.0
+offset_bottom = 651.0
+color = Color(0, 0, 0, 0.29411766)
+
+[node name="ToLevelButton" type="Button" parent="PauseScreen" unique_id=1735294755]
+process_mode = 3
+offset_left = 434.0
+offset_top = 408.0
+offset_right = 728.0
+offset_bottom = 463.0
+theme_override_fonts/font = SubResource("SystemFont_1a20v")
+text = "Exit to Level Selector"
+
+[node name="CheckButton" type="CheckButton" parent="PauseScreen" unique_id=41484159]
+offset_left = 483.0
+offset_top = 273.0
+offset_right = 677.0
+offset_bottom = 304.0
+theme_override_fonts/font = SubResource("SystemFont_4oqnl")
+button_pressed = true
+text = "Music"
+
+[node name="CheckButton2" type="CheckButton" parent="PauseScreen" unique_id=123575185]
+offset_left = 483.0
+offset_top = 324.0
+offset_right = 678.0
+offset_bottom = 355.0
+theme_override_fonts/font = SubResource("SystemFont_vt16c")
+button_pressed = true
+text = "Sound Effect
+"
+flat = true
+
+[node name="ToHomepageButton" type="Button" parent="PauseScreen" unique_id=1109458348]
+offset_left = 437.0
+offset_top = 484.0
+offset_right = 728.0
+offset_bottom = 541.0
+theme_override_fonts/font = SubResource("SystemFont_7qm55")
+text = "Exit to Homepage"
+
+[node name="PauseControl" type="CanvasLayer" parent="." unique_id=820836920]
+
+[node name="PauseButton" type="Button" parent="PauseControl" unique_id=1771764141]
+offset_left = 40.0
+offset_top = 36.0
+offset_right = 94.0
+offset_bottom = 87.0
+text = "||"
+
+[connection signal="pressed" from="PauseScreen/ToLevelButton" to="." method="_on_to_level_button_pressed"]
+[connection signal="pressed" from="PauseScreen/ToHomepageButton" to="." method="_on_to_homepage_button_pressed"]
+[connection signal="pressed" from="PauseControl/PauseButton" to="." method="_on_button_pressed"]

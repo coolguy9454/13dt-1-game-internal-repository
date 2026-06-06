@@ -1,19 +1,21 @@
 [gd_scene format=4 uid="uid://cjvfx1tgicsjd"]
 
-[ext_resource type="PackedScene" uid="uid://jbb101ep7blc" path="res://scenes/player_1.tscn" id="1_2q6dc"]
-[ext_resource type="Script" uid="uid://chaq5wm6fwx0a" path="res://scripts/level.gd" id="1_b121j"]
-[ext_resource type="PackedScene" uid="uid://cf5x20v8row01" path="res://scenes/player_2.tscn" id="2_w7c3h"]
-[ext_resource type="Script" uid="uid://54gq6im45ajy" path="res://scripts/camera_2d.gd" id="3_w8frs"]
-[ext_resource type="Texture2D" uid="uid://w3mgl0atd3er" path="res://asserts/autotile_tileset.png" id="4_mx8sn"]
-[ext_resource type="Script" uid="uid://dr5i4rooda24b" path="res://scripts/player_detection_2.gd" id="5_8c41q"]
-[ext_resource type="Script" uid="uid://ch10wsqpsqky4" path="res://scripts/player_detection.gd" id="5_ppgk2"]
-[ext_resource type="PackedScene" uid="uid://4va0c36eolb5" path="res://scenes/spike.tscn" id="6_2r41h"]
-[ext_resource type="Script" uid="uid://dmrwhvbop5c0j" path="res://scripts/player_detection_3.gd" id="6_olg7q"]
-[ext_resource type="PackedScene" uid="uid://idubtbbbcpqe" path="res://scenes/respawn_area.tscn" id="7_klq6b"]
-[ext_resource type="PackedScene" uid="uid://u3klfppkkxvc" path="res://scenes/finish door.tscn" id="11_t1rx8"]
+[ext_resource type="Script" uid="uid://chaq5wm6fwx0a" path="res://scripts/level.gd" id="1_7gny6"]
+[ext_resource type="Script" uid="uid://54gq6im45ajy" path="res://scripts/camera_2d.gd" id="2_2aecg"]
+[ext_resource type="Texture2D" uid="uid://w3mgl0atd3er" path="res://asserts/autotile_tileset.png" id="3_6dial"]
+[ext_resource type="Script" uid="uid://ch10wsqpsqky4" path="res://scripts/player_detection.gd" id="4_7nomh"]
+[ext_resource type="Script" uid="uid://dr5i4rooda24b" path="res://scripts/player_detection_2.gd" id="5_1s4pk"]
+[ext_resource type="Script" uid="uid://dmrwhvbop5c0j" path="res://scripts/player_detection_3.gd" id="6_x2xxo"]
+[ext_resource type="Script" uid="uid://dggporvys8tqa" path="res://scripts/player_detection_4.gd" id="7_2cbcq"]
+[ext_resource type="PackedScene" uid="uid://jbb101ep7blc" path="res://scenes/player_1.tscn" id="8_isj1j"]
+[ext_resource type="PackedScene" uid="uid://cf5x20v8row01" path="res://scenes/player_2.tscn" id="9_so66j"]
+[ext_resource type="PackedScene" uid="uid://4va0c36eolb5" path="res://scenes/spike.tscn" id="10_tr1x6"]
+[ext_resource type="PackedScene" uid="uid://idubtbbbcpqe" path="res://scenes/respawn_area.tscn" id="11_d5akn"]
+[ext_resource type="PackedScene" uid="uid://u3klfppkkxvc" path="res://scenes/finish_door.tscn" id="12_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://ct26xu3yi53hw" path="res://scenes/pause_menu.tscn" id="13_x2fux"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppgk2"]
-texture = ExtResource("4_mx8sn")
+texture = ExtResource("3_6dial")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -1089,23 +1091,30 @@ sources/0 = SubResource("TileSetAtlasSource_ppgk2")
 font_names = PackedStringArray("Pixelated Elegance")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mx8sn"]
-size = Vector2(439, 245)
+size = Vector2(439, 243.5)
 
-[node name="Level" type="Node2D" unique_id=215366064]
-script = ExtResource("1_b121j")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64w2a"]
+size = Vector2(286.5, 162.75)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t1rx8"]
+distance = -294.0
+
+[node name="Level_1" type="Node2D" unique_id=215366064]
+process_mode = 3
+script = ExtResource("1_7gny6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2018835447 node_paths=PackedStringArray("player_1", "player_2")]
 position = Vector2(578, 328)
 position_smoothing_enabled = true
-script = ExtResource("3_w8frs")
+script = ExtResource("2_2aecg")
 player_1 = NodePath("../Player_1")
 player_2 = NodePath("../Player_2")
 
 [node name="Background" type="ColorRect" parent="." unique_id=291649714]
-offset_left = -1171.0
-offset_top = -728.0
-offset_right = 3632.0
-offset_bottom = 1501.0
+offset_left = -1531.0
+offset_top = -1679.0
+offset_right = 4860.0
+offset_bottom = 2810.0
 color = Color(0.8985985, 0.84626967, 0.6933502, 1)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=965075900]
@@ -1113,7 +1122,7 @@ tile_map_data = PackedByteArray("AAAEACAAAAAAAAAAAAAEACEAAAAAAAAAAAAEACIAAAAAAAA
 tile_set = SubResource("TileSet_2r41h")
 
 [node name="PlayerDetection_1" type="Area2D" parent="." unique_id=716097423]
-script = ExtResource("5_ppgk2")
+script = ExtResource("4_7nomh")
 
 [node name="WelcomeText" type="Label" parent="PlayerDetection_1" unique_id=46383231]
 offset_left = 119.0
@@ -1127,11 +1136,11 @@ text = "Use LEFT and RIGHT arrow to sprint with blue,
 and 'A' and 'D' keys to sprint with pink."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection_1" unique_id=1352095657]
-position = Vector2(295.5, 387)
+position = Vector2(295.5, 386.25)
 shape = SubResource("RectangleShape2D_mx8sn")
 
 [node name="PlayerDetection_2" type="Area2D" parent="." unique_id=1893042343]
-script = ExtResource("5_8c41q")
+script = ExtResource("5_1s4pk")
 
 [node name="JumpText" type="Label" parent="PlayerDetection_2" unique_id=1725208041]
 offset_left = 996.0
@@ -1148,7 +1157,7 @@ and 'W' key to jump with pink."
 polygon = PackedVector2Array(1051, 235, 1328, 249, 1322, 427, 1164, 427, 1162, 506, 994, 504, 999, 414)
 
 [node name="PlayerDetection_3" type="Area2D" parent="." unique_id=48116876]
-script = ExtResource("6_olg7q")
+script = ExtResource("6_x2xxo")
 
 [node name="SpikesWarningText" type="Label" parent="PlayerDetection_3" unique_id=851745396]
 offset_left = 1790.0
@@ -1164,16 +1173,37 @@ text = "Spikes kill you!
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerDetection_3" unique_id=748553400]
 polygon = PackedVector2Array(1918, 507, 1954, 449, 1995, 508, 2040, 509, 2001, 347, 1789, 305, 1774, 504)
 
-[node name="Player_1" parent="." unique_id=168636939 instance=ExtResource("1_2q6dc")]
+[node name="PlayerDetection_4" type="Area2D" parent="." unique_id=1491616789]
+script = ExtResource("7_2cbcq")
+
+[node name="FinishText" type="Label" parent="PlayerDetection_4" unique_id=1985203945]
+offset_left = 2679.0
+offset_top = 300.0
+offset_right = 3064.0
+offset_bottom = 387.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_8c41q")
+theme_override_font_sizes/font_size = 20
+text = "Finish!
+Both players must be inside
+to pass the level."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection_4" unique_id=1010230092]
+position = Vector2(2832, 427.375)
+shape = SubResource("RectangleShape2D_64w2a")
+
+[node name="Player_1" parent="." unique_id=168636939 instance=ExtResource("8_isj1j")]
+process_mode = 1
 position = Vector2(93, 466)
 
-[node name="Player_2" parent="." unique_id=1152164144 instance=ExtResource("2_w7c3h")]
+[node name="Player_2" parent="." unique_id=1152164144 instance=ExtResource("9_so66j")]
+process_mode = 1
 position = Vector2(150, 454)
 
-[node name="Spike" parent="." unique_id=1829442719 instance=ExtResource("6_2r41h")]
+[node name="Spike" parent="." unique_id=1829442719 instance=ExtResource("10_tr1x6")]
 position = Vector2(1953, 484)
 
-[node name="RespawnArea" parent="." unique_id=1107361304 instance=ExtResource("7_klq6b")]
+[node name="RespawnArea" parent="." unique_id=1107361304 instance=ExtResource("11_d5akn")]
 visible = false
 position = Vector2(145, 327)
 
@@ -1182,8 +1212,18 @@ wait_time = 0.05
 one_shot = true
 ignore_time_scale = true
 
-[node name="FinishDoor" parent="." unique_id=303149335 instance=ExtResource("11_t1rx8")]
+[node name="FinishDoor" parent="." unique_id=303149335 instance=ExtResource("12_wbtxt")]
 position = Vector2(2915, 453)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=646276636]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=818072379]
+position = Vector2(0, 1177)
+shape = SubResource("WorldBoundaryShape2D_t1rx8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1549030518]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=26548760 instance=ExtResource("13_x2fux")]
 
 [connection signal="body_entered" from="PlayerDetection_1" to="PlayerDetection_1" method="_on_body_entered"]
 [connection signal="body_exited" from="PlayerDetection_1" to="PlayerDetection_1" method="_on_body_exited"]
@@ -1191,4 +1231,7 @@ position = Vector2(2915, 453)
 [connection signal="body_exited" from="PlayerDetection_2" to="PlayerDetection_2" method="_on_body_exited"]
 [connection signal="body_entered" from="PlayerDetection_3" to="PlayerDetection_3" method="_on_body_entered"]
 [connection signal="body_exited" from="PlayerDetection_3" to="PlayerDetection_3" method="_on_body_exited"]
+[connection signal="body_entered" from="PlayerDetection_4" to="PlayerDetection_4" method="_on_body_entered"]
+[connection signal="body_exited" from="PlayerDetection_4" to="PlayerDetection_4" method="_on_body_exited"]
 [connection signal="timeout" from="RespawnArea/Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
