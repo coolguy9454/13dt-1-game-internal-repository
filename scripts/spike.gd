@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var level_1: Node = $/root/Level_1
+@onready var level_1: Node = $/root/Level1
 
 
 # Called when the node enters the scene tree for the first time.

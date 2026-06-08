@@ -1099,7 +1099,7 @@ size = Vector2(286.5, 162.75)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t1rx8"]
 distance = -294.0
 
-[node name="Level_1" type="Node2D" unique_id=215366064]
+[node name="Level1" type="Node2D" unique_id=215366064]
 process_mode = 3
 script = ExtResource("1_7gny6")
 

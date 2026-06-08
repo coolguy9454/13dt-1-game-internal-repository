@@ -8,6 +8,9 @@ font_names = PackedStringArray("Pixelated Elegance")
 [sub_resource type="SystemFont" id="SystemFont_gkmvm"]
 font_names = PackedStringArray("Pixelated Elegance")
 
+[sub_resource type="SystemFont" id="SystemFont_aeu7d"]
+font_names = PackedStringArray("Pixelated Elegance")
+
 [node name="LevelSelector" type="Control" unique_id=998316059]
 layout_mode = 3
 anchors_preset = 15
@@ -37,4 +40,15 @@ theme_override_fonts/font = SubResource("SystemFont_gkmvm")
 theme_override_font_sizes/font_size = 40
 text = "Level Selector!"
 
+[node name="Button2" type="Button" parent="." unique_id=1757367591]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 147.0
+offset_right = 382.0
+offset_bottom = 262.0
+theme_override_fonts/font = SubResource("SystemFont_aeu7d")
+theme_override_font_sizes/font_size = 60
+text = "2"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

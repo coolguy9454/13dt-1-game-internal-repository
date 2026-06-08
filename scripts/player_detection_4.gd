@@ -1,7 +1,7 @@
 extends Area2D
 
-@onready var player_1: Node = $/root/Level_1/Player_1
-@onready var player_2: Node = $/root/Level_1/Player_2
+@onready var player_1: Node = $/root/Level1/Player_1
+@onready var player_2: Node = $/root/Level1/Player_2
 @onready var finish_text: Node = $FinishText
 
 var player_num: int = 0
