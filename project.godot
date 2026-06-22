@@ -14,6 +14,10 @@ config/name="13DT1-game-internal"
 run/main_scene="uid://ce0slwvrwlwri"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[autoload]
+
+GameData="*uid://bjgypf30fopan"
+
 [input]
 
 jump={

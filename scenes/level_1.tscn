@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://idubtbbbcpqe" path="res://scenes/respawn_area.tscn" id="11_d5akn"]
 [ext_resource type="PackedScene" uid="uid://u3klfppkkxvc" path="res://scenes/finish_door.tscn" id="12_wbtxt"]
 [ext_resource type="PackedScene" uid="uid://ct26xu3yi53hw" path="res://scenes/pause_menu.tscn" id="13_x2fux"]
+[ext_resource type="Script" uid="uid://8yl18hd1wjog" path="res://scripts/l1_timer_display.gd" id="14_2aecg"]
+[ext_resource type="PackedScene" uid="uid://cmjx27era11w7" path="res://scenes/death_count.tscn" id="15_6dial"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppgk2"]
 texture = ExtResource("3_6dial")
@@ -1099,6 +1101,9 @@ size = Vector2(286.5, 162.75)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t1rx8"]
 distance = -294.0
 
+[sub_resource type="SystemFont" id="SystemFont_2aecg"]
+font_names = PackedStringArray("Pixelated Elegance")
+
 [node name="Level1" type="Node2D" unique_id=215366064]
 process_mode = 3
 script = ExtResource("1_7gny6")
@@ -1194,14 +1199,14 @@ shape = SubResource("RectangleShape2D_64w2a")
 
 [node name="Player_1" parent="." unique_id=168636939 instance=ExtResource("8_isj1j")]
 process_mode = 1
-position = Vector2(93, 466)
+position = Vector2(94, 466)
 
 [node name="Player_2" parent="." unique_id=1152164144 instance=ExtResource("9_so66j")]
 process_mode = 1
-position = Vector2(150, 454)
+position = Vector2(151, 454)
 
 [node name="Spike" parent="." unique_id=1829442719 instance=ExtResource("10_tr1x6")]
-position = Vector2(1953, 484)
+position = Vector2(1954, 484)
 
 [node name="RespawnArea" parent="." unique_id=1107361304 instance=ExtResource("11_d5akn")]
 visible = false
@@ -1215,15 +1220,35 @@ ignore_time_scale = true
 [node name="FinishDoor" parent="." unique_id=303149335 instance=ExtResource("12_wbtxt")]
 position = Vector2(2915, 453)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=646276636]
+[node name="Void" type="Area2D" parent="." unique_id=646276636]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=818072379]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Void" unique_id=818072379]
 position = Vector2(0, 1177)
 shape = SubResource("WorldBoundaryShape2D_t1rx8")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1549030518]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=26548760 instance=ExtResource("13_x2fux")]
+
+[node name="L1TimerDisplay" type="Label" parent="CanvasLayer" unique_id=1866235698]
+process_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -73.5
+offset_top = 11.0
+offset_right = 73.5
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_2aecg")
+theme_override_font_sizes/font_size = 30
+text = "00.00"
+horizontal_alignment = 1
+script = ExtResource("14_2aecg")
+
+[node name="DeathCount" parent="CanvasLayer" unique_id=519799110 instance=ExtResource("15_6dial")]
+process_mode = 3
 
 [connection signal="body_entered" from="PlayerDetection_1" to="PlayerDetection_1" method="_on_body_entered"]
 [connection signal="body_exited" from="PlayerDetection_1" to="PlayerDetection_1" method="_on_body_exited"]
@@ -1234,4 +1259,4 @@ shape = SubResource("WorldBoundaryShape2D_t1rx8")
 [connection signal="body_entered" from="PlayerDetection_4" to="PlayerDetection_4" method="_on_body_entered"]
 [connection signal="body_exited" from="PlayerDetection_4" to="PlayerDetection_4" method="_on_body_exited"]
 [connection signal="timeout" from="RespawnArea/Timer" to="." method="_on_timer_timeout"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Void" to="." method="_on_area_2d_body_entered"]

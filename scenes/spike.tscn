@@ -12,6 +12,6 @@ scale = Vector2(0.5817307, 0.5817308)
 texture = ExtResource("1_ljd5v")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1708323383]
-polygon = PackedVector2Array(-25, 28, 26, 28, 1, -19)
+polygon = PackedVector2Array(-24, 27, 26, 27, 1, -19)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

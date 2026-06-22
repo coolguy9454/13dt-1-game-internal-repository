@@ -1,6 +1,5 @@
 extends Control
 
-@onready var level_1: Node = $/root/Level1
 @onready var pause_screen: Node = $PauseScreen
 
 var paused: bool = false

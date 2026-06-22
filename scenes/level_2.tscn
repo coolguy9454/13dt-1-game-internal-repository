@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://w3mgl0atd3er" path="res://asserts/autotile_tileset.png" id="2_b4j7a"]
 [ext_resource type="PackedScene" uid="uid://jbb101ep7blc" path="res://scenes/player_1.tscn" id="3_wo48x"]
 [ext_resource type="PackedScene" uid="uid://cf5x20v8row01" path="res://scenes/player_2.tscn" id="4_y0kc7"]
+[ext_resource type="PackedScene" uid="uid://ct26xu3yi53hw" path="res://scenes/pause_menu.tscn" id="5_b4j7a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ne2mo"]
 texture = ExtResource("2_b4j7a")
@@ -1105,3 +1106,8 @@ position = Vector2(93, 466)
 [node name="Player_2" parent="." unique_id=1361482285 instance=ExtResource("4_y0kc7")]
 process_mode = 1
 position = Vector2(150, 454)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=129424311]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=26548760 instance=ExtResource("5_b4j7a")]
+process_mode = 3
