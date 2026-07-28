@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://bp5ia3cyqyj0s"]
+
+[ext_resource type="Texture2D" uid="uid://uatqsvd6yy8b" path="res://asserts/left_black_star.png" id="1_5lsld"]
+[ext_resource type="Script" uid="uid://bmm5em8mbb7lo" path="res://scripts/level_comleted_menu.gd" id="1_ehcjg"]
+[ext_resource type="Texture2D" uid="uid://dlp1wlm27j5q6" path="res://asserts/middle_black_star.png" id="2_ehcjg"]
+[ext_resource type="Texture2D" uid="uid://c8gepgs1lv2cd" path="res://asserts/right_black_star.png" id="3_8kds4"]
+[ext_resource type="Texture2D" uid="uid://oocx4lumo6yc" path="res://asserts/left_bright_star.png" id="4_f5l15"]
+[ext_resource type="Texture2D" uid="uid://82moem3v6231" path="res://asserts/right_bright_star.png" id="5_to0b3"]
+[ext_resource type="Texture2D" uid="uid://dr8y3qor7j874" path="res://asserts/middle_bright_star.png" id="6_x4b16"]
+
+[sub_resource type="SystemFont" id="SystemFont_8kds4"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_f5l15"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_to0b3"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_5lsld"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_ehcjg"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_x4b16"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_ubh1m"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_mis1s"]
+font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
+
+[node name="LevelComletedMenu" type="Control" unique_id=1255245053]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ehcjg")
+
+[node name="BackgroundBoarder" type="ColorRect" parent="." unique_id=557146449]
+layout_mode = 0
+offset_left = -8.0
+offset_right = 1157.0
+offset_bottom = 655.0
+color = Color(0.10870569, 0.10109799, 0.09656348, 0.6901961)
+
+[node name="Background" type="ColorRect" parent="." unique_id=800987112]
+layout_mode = 0
+offset_left = 155.0
+offset_top = -2.0
+offset_right = 1004.0
+offset_bottom = 653.0
+color = Color(0.627451, 0.42352942, 0.98039216, 1)
+
+[node name="LeftBlackStar" type="Sprite2D" parent="." unique_id=1657543333]
+position = Vector2(307.3941, 161.07002)
+scale = Vector2(0.117330275, 0.11733028)
+texture = ExtResource("1_5lsld")
+
+[node name="MiddleBlackStar" type="Sprite2D" parent="." unique_id=1064737574]
+position = Vector2(591.3628, 167.41151)
+scale = Vector2(0.14105558, 0.1410556)
+texture = ExtResource("2_ehcjg")
+
+[node name="RightBlackStar" type="Sprite2D" parent="." unique_id=938562114]
+position = Vector2(855.3629, 166.41151)
+scale = Vector2(0.1171095, 0.1171095)
+texture = ExtResource("3_8kds4")
+
+[node name="LeftBrightStar" type="Sprite2D" parent="." unique_id=219541548]
+visible = false
+position = Vector2(296.36282, 170.41151)
+scale = Vector2(0.1252421, 0.1252421)
+texture = ExtResource("4_f5l15")
+
+[node name="RightBrightStar" type="Sprite2D" parent="." unique_id=1042010025]
+visible = false
+position = Vector2(846.3628, 175.41151)
+scale = Vector2(0.1252421, 0.1252421)
+texture = ExtResource("5_to0b3")
+
+[node name="MiddleBrightStar" type="Sprite2D" parent="." unique_id=398306097]
+visible = false
+position = Vector2(580, 177.00002)
+scale = Vector2(0.14882666, 0.14882666)
+texture = ExtResource("6_x4b16")
+
+[node name="NextButton" type="Button" parent="." unique_id=237017076]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 546.0
+offset_right = 649.92426
+offset_bottom = 611.0
+theme_override_fonts/font = SubResource("SystemFont_8kds4")
+text = "Next"
+
+[node name="RestartButton" type="Button" parent="." unique_id=1262745549]
+layout_mode = 0
+offset_left = 712.0
+offset_top = 558.0
+offset_right = 808.0
+offset_bottom = 608.0
+theme_override_fonts/font = SubResource("SystemFont_f5l15")
+text = "Restart"
+
+[node name="ExitButton" type="Button" parent="." unique_id=62052523]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 560.0
+offset_right = 453.0
+offset_bottom = 606.0
+theme_override_fonts/font = SubResource("SystemFont_to0b3")
+text = "Exit"
+
+[node name="FinalTime" type="Label" parent="." unique_id=1987517378]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 273.0
+offset_right = 675.0
+offset_bottom = 310.0
+theme_override_fonts/font = SubResource("SystemFont_5lsld")
+theme_override_font_sizes/font_size = 35
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="FinalDeathCount" type="Label" parent="." unique_id=1865839093]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 321.0
+offset_right = 655.0
+offset_bottom = 352.0
+theme_override_fonts/font = SubResource("SystemFont_ehcjg")
+theme_override_font_sizes/font_size = 30
+text = "💀: 0"
+horizontal_alignment = 1
+
+[node name="RequirementsBackground" type="ColorRect" parent="." unique_id=1454377526]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 373.0
+offset_right = 803.0
+offset_bottom = 526.0
+color = Color(0, 0.7182571, 0.7182569, 1)
+
+[node name="StarRequirement1" type="Label" parent="RequirementsBackground" unique_id=1562072807]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 24.0
+offset_right = 360.0
+offset_bottom = 49.0
+theme_override_fonts/font = SubResource("SystemFont_x4b16")
+theme_override_font_sizes/font_size = 20
+text = "Complete the level: ✅"
+
+[node name="StarRequirement2" type="Label" parent="RequirementsBackground" unique_id=1232901987]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 65.0
+offset_right = 410.0
+offset_bottom = 88.0
+theme_override_fonts/font = SubResource("SystemFont_ubh1m")
+theme_override_font_sizes/font_size = 20
+text = "Complete level within 10s: ❌"
+
+[node name="StarRequirement3" type="Label" parent="RequirementsBackground" unique_id=63503931]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 106.0
+offset_right = 398.0
+offset_bottom = 129.0
+theme_override_fonts/font = SubResource("SystemFont_mis1s")
+theme_override_font_sizes/font_size = 20
+text = "Complete with no death: ❌"
+
+[connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

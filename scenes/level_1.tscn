@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://ct26xu3yi53hw" path="res://scenes/pause_menu.tscn" id="13_x2fux"]
 [ext_resource type="Script" uid="uid://8yl18hd1wjog" path="res://scripts/l1_timer_display.gd" id="14_2aecg"]
 [ext_resource type="PackedScene" uid="uid://cmjx27era11w7" path="res://scenes/death_count.tscn" id="15_6dial"]
+[ext_resource type="PackedScene" uid="uid://bp5ia3cyqyj0s" path="res://scenes/level_comleted_menu.tscn" id="16_7nomh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppgk2"]
 texture = ExtResource("3_6dial")
@@ -1098,6 +1099,9 @@ size = Vector2(439, 243.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64w2a"]
 size = Vector2(286.5, 162.75)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7nomh"]
+radius = 59.211487
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t1rx8"]
 distance = -294.0
 
@@ -1105,15 +1109,14 @@ distance = -294.0
 font_names = PackedStringArray("Pixelated Elegance")
 
 [node name="Level1" type="Node2D" unique_id=215366064]
-process_mode = 3
 script = ExtResource("1_7gny6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2018835447 node_paths=PackedStringArray("player_1", "player_2")]
 position = Vector2(578, 328)
 position_smoothing_enabled = true
 script = ExtResource("2_2aecg")
-player_1 = NodePath("../Player_1")
-player_2 = NodePath("../Player_2")
+player_1 = NodePath("../Player1")
+player_2 = NodePath("../Player2")
 
 [node name="Background" type="ColorRect" parent="." unique_id=291649714]
 offset_left = -1531.0
@@ -1197,13 +1200,23 @@ to pass the level."
 position = Vector2(2832, 427.375)
 shape = SubResource("RectangleShape2D_64w2a")
 
-[node name="Player_1" parent="." unique_id=168636939 instance=ExtResource("8_isj1j")]
+[node name="Player1" parent="." unique_id=168636939 instance=ExtResource("8_isj1j")]
 process_mode = 1
 position = Vector2(94, 466)
 
-[node name="Player_2" parent="." unique_id=1152164144 instance=ExtResource("9_so66j")]
+[node name="InRangeDect" type="Area2D" parent="Player1" unique_id=912510870]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1/InRangeDect" unique_id=44807516]
+shape = SubResource("CircleShape2D_7nomh")
+
+[node name="TrajectoryLine1" type="Line2D" parent="Player1" unique_id=2049143761]
+points = PackedVector2Array(-1, -1)
+
+[node name="Player2" parent="." unique_id=1152164144 instance=ExtResource("9_so66j")]
 process_mode = 1
 position = Vector2(151, 454)
+
+[node name="TrajectoryLine2" type="Line2D" parent="Player2" unique_id=476792283]
 
 [node name="Spike" parent="." unique_id=1829442719 instance=ExtResource("10_tr1x6")]
 position = Vector2(1954, 484)
@@ -1229,6 +1242,7 @@ shape = SubResource("WorldBoundaryShape2D_t1rx8")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1549030518]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=26548760 instance=ExtResource("13_x2fux")]
+process_mode = 3
 
 [node name="L1TimerDisplay" type="Label" parent="CanvasLayer" unique_id=1866235698]
 process_mode = 1
@@ -1250,6 +1264,10 @@ script = ExtResource("14_2aecg")
 [node name="DeathCount" parent="CanvasLayer" unique_id=519799110 instance=ExtResource("15_6dial")]
 process_mode = 3
 
+[node name="LevelCompletedMenu" parent="CanvasLayer" unique_id=1255245053 instance=ExtResource("16_7nomh")]
+process_mode = 3
+visible = false
+
 [connection signal="body_entered" from="PlayerDetection_1" to="PlayerDetection_1" method="_on_body_entered"]
 [connection signal="body_exited" from="PlayerDetection_1" to="PlayerDetection_1" method="_on_body_exited"]
 [connection signal="body_entered" from="PlayerDetection_2" to="PlayerDetection_2" method="_on_body_entered"]
@@ -1258,5 +1276,7 @@ process_mode = 3
 [connection signal="body_exited" from="PlayerDetection_3" to="PlayerDetection_3" method="_on_body_exited"]
 [connection signal="body_entered" from="PlayerDetection_4" to="PlayerDetection_4" method="_on_body_entered"]
 [connection signal="body_exited" from="PlayerDetection_4" to="PlayerDetection_4" method="_on_body_exited"]
+[connection signal="body_entered" from="Player1/InRangeDect" to="." method="_on_in_range_dect_body_entered"]
+[connection signal="body_exited" from="Player1/InRangeDect" to="." method="_on_in_range_dect_body_exited"]
 [connection signal="timeout" from="RespawnArea/Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="Void" to="." method="_on_area_2d_body_entered"]

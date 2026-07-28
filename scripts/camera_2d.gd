@@ -28,3 +28,6 @@ func _process(delta: float) -> void:
 		target_zoom = lerp(max_zoom, min_zoom, zoom_dist)
 	
 	zoom = Vector2(target_zoom, target_zoom)
+	
+	
+	

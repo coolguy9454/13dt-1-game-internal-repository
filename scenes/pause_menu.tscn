@@ -18,6 +18,9 @@ subpixel_positioning = 0
 font_names = PackedStringArray("Pixelated Elegance")
 subpixel_positioning = 0
 
+[sub_resource type="SystemFont" id="SystemFont_n87rw"]
+font_names = PackedStringArray("Pixelated Elegance")
+
 [node name="PauseMenu" type="Control" unique_id=26548760]
 layout_mode = 3
 anchors_preset = 15
@@ -30,7 +33,6 @@ grow_vertical = 2
 script = ExtResource("1_1a20v")
 
 [node name="PauseScreen" type="CanvasLayer" parent="." unique_id=568539324]
-visible = false
 
 [node name="Background" type="ColorRect" parent="PauseScreen" unique_id=971575496]
 offset_right = 1153.0
@@ -39,27 +41,27 @@ color = Color(0, 0, 0, 0.29411766)
 
 [node name="ToLevelButton" type="Button" parent="PauseScreen" unique_id=1735294755]
 process_mode = 3
-offset_left = 434.0
-offset_top = 408.0
-offset_right = 728.0
-offset_bottom = 463.0
+offset_left = 430.0
+offset_top = 426.0
+offset_right = 753.0
+offset_bottom = 481.0
 theme_override_fonts/font = SubResource("SystemFont_1a20v")
 text = "Exit to Level Selector"
 
-[node name="CheckButton" type="CheckButton" parent="PauseScreen" unique_id=41484159]
+[node name="MusicButton" type="CheckButton" parent="PauseScreen" unique_id=41484159]
 offset_left = 483.0
-offset_top = 273.0
+offset_top = 193.0
 offset_right = 677.0
-offset_bottom = 304.0
+offset_bottom = 224.0
 theme_override_fonts/font = SubResource("SystemFont_4oqnl")
 button_pressed = true
 text = "Music"
 
-[node name="CheckButton2" type="CheckButton" parent="PauseScreen" unique_id=123575185]
+[node name="SoundEffectButton" type="CheckButton" parent="PauseScreen" unique_id=123575185]
 offset_left = 483.0
-offset_top = 324.0
+offset_top = 244.0
 offset_right = 678.0
-offset_bottom = 355.0
+offset_bottom = 275.0
 theme_override_fonts/font = SubResource("SystemFont_vt16c")
 button_pressed = true
 text = "Sound Effect
@@ -67,12 +69,20 @@ text = "Sound Effect
 flat = true
 
 [node name="ToHomepageButton" type="Button" parent="PauseScreen" unique_id=1109458348]
-offset_left = 437.0
-offset_top = 484.0
-offset_right = 728.0
-offset_bottom = 541.0
+offset_left = 451.0
+offset_top = 502.0
+offset_right = 735.0
+offset_bottom = 559.0
 theme_override_fonts/font = SubResource("SystemFont_7qm55")
 text = "Exit to Homepage"
+
+[node name="RestartButton" type="Button" parent="PauseScreen" unique_id=1330586901]
+offset_left = 411.0
+offset_top = 345.0
+offset_right = 770.0
+offset_bottom = 400.0
+theme_override_fonts/font = SubResource("SystemFont_n87rw")
+text = "Restart"
 
 [node name="PauseControl" type="CanvasLayer" parent="." unique_id=820836920]
 
@@ -85,4 +95,5 @@ text = "||"
 
 [connection signal="pressed" from="PauseScreen/ToLevelButton" to="." method="_on_to_level_button_pressed"]
 [connection signal="pressed" from="PauseScreen/ToHomepageButton" to="." method="_on_to_homepage_button_pressed"]
+[connection signal="pressed" from="PauseScreen/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PauseControl/PauseButton" to="." method="_on_button_pressed"]

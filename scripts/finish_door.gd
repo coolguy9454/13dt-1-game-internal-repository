@@ -1,7 +1,9 @@
 extends Area2D
 
-@onready var player_1: Node = $/root/Level1/Player_1
-@onready var player_2: Node = $/root/Level1/Player_2
+@onready var player_1: Node = $/root/Level1/Player1
+@onready var player_2: Node = $/root/Level1/Player2
+@onready var level_1: Node = $/root/Level1
+@onready var level_completed_menu: Node = $/root/Level1/CanvasLayer/LevelCompletedMenu
 
 var player_num: int = 0
 
@@ -15,7 +17,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player_num == 2:
 		GameData.level_2_unlocked = true
-		get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+		level_completed_menu.show()
+		level_completed_menu.show_results()
+		get_tree().paused = !get_tree().paused
 
 
 func _on_body_entered(body: Node2D) -> void:
