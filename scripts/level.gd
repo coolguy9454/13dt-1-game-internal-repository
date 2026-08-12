@@ -32,23 +32,16 @@ func _process(delta: float) -> void:
 	throw_cool_down += delta
 	
 	aim_angle = clamp(aim_angle, min_angle, max_angle)
-
-	
-	if p1_pick_p2:
-		player_2.velocity.x = 0
-	
-	if p2_pick_p1:
-		player_1.velocity.x = 0
 	
 	if Input.is_action_just_pressed("p1_pick_up"):
 		if throw_cool_down >= 0.6:
-			if not p1_pick_p2:
+			if not p1_pick_p2 and not p2_pick_p1:
 				if pl_in_range:
 					p1_pick_p2 = true
 					
 					player_2.set_collision_layer(2)
 					player_2.global_position.x = player_1.global_position.x
-					player_2.global_position.y = player_1.global_position.y - 30
+					player_2.global_position.y = player_1.global_position.y - 80
 					
 					GameData.p1_can_move = false
 					GameData.p2_can_move = false
@@ -59,22 +52,24 @@ func _process(delta: float) -> void:
 				
 	if Input.is_action_just_pressed("p2_pick_up"):
 		if throw_cool_down >= 0.6:
-			if not p2_pick_p1:
+			if not p2_pick_p1 and not p1_pick_p2:
 				if pl_in_range:
 					p2_pick_p1 = true
 					
 					player_1.set_collision_layer(2)
 					player_1.global_position.x = player_2.global_position.x
-					player_1.global_position.y = player_2.global_position.y - 30
+					player_1.global_position.y = player_2.global_position.y - 80
 					
 					GameData.p1_can_move = false
 					GameData.p2_can_move = false
 					GameData.p1_can_jump = false
 					player_1.velocity.x = 0
 					player_2.velocity.x = 0
+					
 			
 	
 	if p1_pick_p2:
+		player_2.velocity.x = 0
 		var p1_trajectory_line: Vector2 = global_position + Vector2(0, -60)
 		if Input.is_action_pressed("ui_right"):
 			throw_power = min(throw_power + charge_throw_power * delta, max_throw_power)
@@ -95,8 +90,10 @@ func _process(delta: float) -> void:
 			
 			player_2.set_collision_layer(1)
 			GameData.p1_can_move = true
-			
+	
+	
 	if p2_pick_p1:
+		player_1.velocity.x = 0
 		var p2_trajectory_line: Vector2 = global_position + Vector2(0, -60)
 		if Input.is_action_pressed("right"):
 			throw_power = min(throw_power + charge_throw_power * delta, max_throw_power)
@@ -117,6 +114,7 @@ func _process(delta: float) -> void:
 		
 			player_1.set_collision_layer(1)
 			GameData.p2_can_move = true
+	
 	
 	if player_2.is_on_floor() and not p1_pick_p2 and not p2_pick_p1 and throw_cool_down >= 0.5:
 		GameData.p2_can_jump = true

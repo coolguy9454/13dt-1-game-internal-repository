@@ -1,24 +1,52 @@
 [gd_scene format=3 uid="uid://jbb101ep7blc"]
 
 [ext_resource type="Script" uid="uid://dkbu3refl4nxn" path="res://scripts/player_1.gd" id="1_lj8jo"]
+[ext_resource type="Texture2D" uid="uid://ck2qiu14tm26d" path="res://asserts/golem walking 1.png" id="2_f7tsm"]
+[ext_resource type="Texture2D" uid="uid://di8cf1micbby6" path="res://asserts/golem walking 2.png" id="3_vod78"]
+[ext_resource type="Texture2D" uid="uid://dksyr0h4jxhb3" path="res://asserts/golem player blue.png" id="4_wqd30"]
+[ext_resource type="Texture2D" uid="uid://bfae2vur0bqkl" path="res://asserts/golem jump.png" id="5_f2c3w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wqd30"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wqd30")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f2c3w")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_f7tsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vod78")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
 
 [node name="Player1" type="CharacterBody2D" unique_id=168636939]
 script = ExtResource("1_lj8jo")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1180872817]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(20, 20)
-color = Color(0, 0.7900772, 0.7900774, 1)
-
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=137572622]
+position = Vector2(-1.1920929e-06, 0.49999765)
+scale = Vector2(1.09375, 1.8906251)
 polygon = PackedVector2Array(20, 20, -20, 20, -20, -20, 20, -20)
+
+[node name="PlayerAnimation" type="AnimatedSprite2D" parent="." unique_id=492241163]
+position = Vector2(-1, 3.5762787e-07)
+scale = Vector2(0.24940623, 0.24940616)
+sprite_frames = SubResource("SpriteFrames_wqd30")
+animation = &"idle"
+frame_progress = 0.67713445

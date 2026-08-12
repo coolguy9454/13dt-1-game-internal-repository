@@ -18,6 +18,12 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 
 GameData="*uid://bjgypf30fopan"
 
+[display]
+
+window/size/mode=2
+window/size/initial_position_type=0
+window/stretch/mode="canvas_items"
+
 [input]
 
 jump={

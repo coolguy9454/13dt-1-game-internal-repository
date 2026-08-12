@@ -1,9 +1,9 @@
 extends Area2D
 
-@onready var player_1: Node = $/root/Level1/Player1
-@onready var player_2: Node = $/root/Level1/Player2
-@onready var level_1: Node = $/root/Level1
-@onready var level_completed_menu: Node = $/root/Level1/CanvasLayer/LevelCompletedMenu
+@onready var player_1: Node = $/root/Levels/Player1
+@onready var player_2: Node = $/root/Levels/Player2
+@onready var level_1: Node = $/root/Levels
+@onready var level_completed_menu: Node = $/root/Levels/CanvasLayer/LevelCompletedMenu
 
 var player_num: int = 0
 
@@ -15,7 +15,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if player_num == 2:
+	if player_num == 2 and GameData.lv_count == 1:
 		GameData.level_2_unlocked = true
 		level_completed_menu.show()
 		level_completed_menu.show_results()

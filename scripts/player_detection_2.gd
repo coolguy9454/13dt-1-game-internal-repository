@@ -1,8 +1,8 @@
 extends Area2D
 
 @onready var jump_text: Node = $JumpText
-@onready var player_1: Node = $/root/Level1/Player1
-@onready var player_2: Node = $/root/Level1/Player2
+@onready var player_1: Node = $/root/Levels/Player1
+@onready var player_2: Node = $/root/Levels/Player2
 
 var player_num: int = 0
 

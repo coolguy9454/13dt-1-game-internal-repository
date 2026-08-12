@@ -1,24 +1,51 @@
 [gd_scene format=3 uid="uid://cf5x20v8row01"]
 
 [ext_resource type="Script" uid="uid://cux7ri0u6qaqu" path="res://scripts/player_2.gd" id="1_l6tho"]
+[ext_resource type="Texture2D" uid="uid://dw46axtb16per" path="res://asserts/pink golem player.png" id="2_s551d"]
+[ext_resource type="Texture2D" uid="uid://b177gnksukts6" path="res://asserts/pink golem jump.png" id="3_0mr0g"]
+[ext_resource type="Texture2D" uid="uid://ivj3c3cevjeu" path="res://asserts/pink golem player walk.png" id="4_v7tvf"]
+[ext_resource type="Texture2D" uid="uid://bdv1fdxdrnhfp" path="res://asserts/pink golem walk 2.png" id="5_povjg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yjax8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s551d")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0mr0g")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_v7tvf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_povjg")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [node name="Player2" type="CharacterBody2D" unique_id=168636939]
 script = ExtResource("1_l6tho")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1180872817]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(20, 20)
-color = Color(0.8805649, 0.18504225, 0.4076095, 1)
-
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=137572622]
-polygon = PackedVector2Array(20, 20, -20, 20, -20, -20, 20, -20)
+position = Vector2(6.17424, 0.49999937)
+scale = Vector2(1.1874999, 1.9218751)
+polygon = PackedVector2Array(16.484848, 20, -23.515152, 20, -23.515152, -20, 16.484848, -20)
+
+[node name="PlayerAnimation" type="AnimatedSprite2D" parent="." unique_id=675864613]
+position = Vector2(-0.30221456, 0.64445657)
+scale = Vector2(0.09608457, 0.09608463)
+sprite_frames = SubResource("SpriteFrames_yjax8")
+animation = &"idle"

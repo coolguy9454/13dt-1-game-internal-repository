@@ -1,9 +1,9 @@
 extends Control
 
-@onready var level_1: Node = $/root/Level1
+@onready var level: Node = $/root/Levels
 @onready var final_time: Node = $FinalTime
-@onready var lv1_timer_display: Node = $/root/Level1/CanvasLayer/L1TimerDisplay
-@onready var death_count: Node = $/root/Level1/CanvasLayer/DeathCount
+@onready var lv1_timer_display: Node = $/root/Levels/CanvasLayer/L1TimerDisplay
+@onready var death_count: Node = $/root/Levels/CanvasLayer/DeathCount
 @onready var final_death_count: Node = $FinalDeathCount
 @onready var star_require_1: Node = $RequirementsBackground/StarRequirement1
 @onready var star_require_2: Node = $RequirementsBackground/StarRequirement2
@@ -11,6 +11,10 @@ extends Control
 @onready var left_star: Node = $LeftBrightStar
 @onready var middle_star: Node = $MiddleBrightStar
 @onready var right_star: Node = $RightBrightStar
+@onready var player_1: Node = $/root/Levels/Player1
+@onready var player_2: Node = $/root/Levels/Player2
+@onready var l2_entry: Node = $/root/Levels/L2Entry
+@onready var camera: Node = $/root/Levels/Camera2D
 
 var star_count: int = 1
 
@@ -20,7 +24,7 @@ func _ready() -> void:
 	left_star.hide()
 	middle_star.hide()
 	right_star.hide()
-
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -61,12 +65,16 @@ func show_results():
 
 func _on_next_button_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+	GameData.lv_count += 1
+	player_1.global_position = l2_entry.global_position
+	player_2.global_position = l2_entry.global_position
+	camera.global_position = l2_entry.global_position
+	hide()
 	
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
-	level_1.get_tree().reload_current_scene()
+	level.get_tree().reload_current_scene()
 	
 	star_count = 0
 	left_star.hide()

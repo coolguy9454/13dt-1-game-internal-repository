@@ -20,6 +20,7 @@ subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_n87rw"]
 font_names = PackedStringArray("Pixelated Elegance")
+subpixel_positioning = 0
 
 [node name="PauseMenu" type="Control" unique_id=26548760]
 layout_mode = 3

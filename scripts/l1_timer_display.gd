@@ -1,6 +1,6 @@
 extends Label
 
-@onready var level_1: Node = $/root/Level1
+@onready var level_1: Node = $/root/Levels
 
 var level_timer: float = 0.0
 
