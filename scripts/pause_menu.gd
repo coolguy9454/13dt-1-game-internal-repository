@@ -1,6 +1,7 @@
 extends Control
 
 @onready var pause_screen: Node = $PauseScreen
+@onready var level: Node = $/root/Levels
 
 var paused: bool = false
 
@@ -39,3 +40,4 @@ func _on_to_level_button_pressed() -> void:
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = !get_tree().paused
 	get_tree().reload_current_scene()
+	

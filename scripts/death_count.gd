@@ -11,13 +11,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not timer <= 0:
-		timer -= delta
-	else:
-		timer = 0
-		text = str("💀: ", int(death_count))
+	timer -= delta
+	text = str("💀: ", int(death_count))
 
 
 func count_death():
-	print("run")
-	death_count += 1
+	if timer <= 0.0:
+		death_count += 1

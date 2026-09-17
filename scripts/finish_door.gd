@@ -15,11 +15,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if player_num == 2 and GameData.lv_count == 1:
-		GameData.level_2_unlocked = true
-		level_completed_menu.show()
-		level_completed_menu.show_results()
+	if player_num == 2:
 		get_tree().paused = !get_tree().paused
+		if GameData.lv_count == 1:
+			GameData.level_2_unlocked = true
+			level_completed_menu.show_results()
+		elif GameData.lv_count == 2:
+			level_completed_menu.show_results()
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -2,9 +2,9 @@ extends Node2D
 
 @onready var player_1: Node = $Player1
 @onready var player_2: Node = $Player2
-@onready var respawn_area: Node = $RespawnArea
-@onready var respawn_timer: Node = $RespawnArea/Timer
-@onready var l1_timer_display: Node = $CanvasLayer/L1TimerDisplay
+@onready var l1_entry: Node = $L1Entry
+@onready var l2_entry: Node = $L2Entry
+@onready var respawn_timer: Node = $L1Entry/Timer
 @onready var death_count: Node = $CanvasLayer/DeathCount
 @onready var trajectory_line_1: Node = $Player1/TrajectoryLine1
 @onready var trajectory_line_2: Node = $Player2/TrajectoryLine2
@@ -24,7 +24,7 @@ var throw_cool_down: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	respawn_players()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -59,6 +59,7 @@ func _process(delta: float) -> void:
 					player_1.set_collision_layer(2)
 					player_1.global_position.x = player_2.global_position.x
 					player_1.global_position.y = player_2.global_position.y - 80
+					
 					
 					GameData.p1_can_move = false
 					GameData.p2_can_move = false
@@ -128,13 +129,21 @@ func _process(delta: float) -> void:
 	
 
 func respawn_players():
-	player_1.global_position = respawn_area.global_position
-	respawn_timer.start()
-	death_count.count_death()
+	if GameData.lv_count == 1:
+		player_1.global_position = l1_entry.global_position
+		respawn_timer.start()
+		death_count.count_death()
+	elif GameData.lv_count == 2:
+		player_1.global_position = l2_entry.global_position
+		respawn_timer.start()
+		death_count.count_death()
 	
 
 func _on_timer_timeout() -> void:
-	player_2.global_position = respawn_area.global_position
+	if GameData.lv_count == 1:
+		player_2.global_position = l1_entry.global_position
+	elif GameData.lv_count == 2:
+		player_2.global_position = l2_entry.global_position
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -176,3 +185,7 @@ func throw_player():
 
 func aim_dir() -> Vector2:
 	return Vector2(cos(aim_angle), -sin(aim_angle))
+
+
+func _on_l_2_void_body_entered(body: Node2D) -> void:
+	respawn_players()

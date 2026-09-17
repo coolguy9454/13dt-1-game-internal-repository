@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bwp2ag6hmqwnh"]
+
+[ext_resource type="Texture2D" uid="uid://bffybuyqmjwib" path="res://asserts/bridge.png" id="1_7ct4w"]
+[ext_resource type="Script" uid="uid://xcc8am33nvyj" path="res://scripts/bridge.gd" id="1_im2sa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_im2sa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7ct4w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_im2sa"]
+size = Vector2(414, 51)
+
+[node name="Bridge" type="StaticBody2D" unique_id=967747585]
+visible = false
+script = ExtResource("1_im2sa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1393026473]
+position = Vector2(-1.9073486e-06, 0)
+rotation = 3.1415925
+scale = Vector2(0.09561734, 0.09561734)
+sprite_frames = SubResource("SpriteFrames_im2sa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1924951633]
+position = Vector2(1, -6.5)
+shape = SubResource("RectangleShape2D_im2sa")

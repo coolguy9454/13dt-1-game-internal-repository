@@ -16,3 +16,7 @@ func _process(delta: float) -> void:
 	
 	text = str(level_timer).pad_decimals(2)
 	
+
+func reset():
+	level_timer = 0
+	

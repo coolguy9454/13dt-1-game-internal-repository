@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://g1fnnfryw0kt"]
+
+[ext_resource type="Script" uid="uid://cofxsgekwwf35" path="res://scripts/button.gd" id="1_3q610"]
+[ext_resource type="Texture2D" uid="uid://dsm84xpnodkpp" path="res://asserts/button-01.png" id="1_rhj8v"]
+[ext_resource type="Texture2D" uid="uid://de7756ioa5q3q" path="res://asserts/button-02.png" id="2_3q610"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7y4x"]
+size = Vector2(36, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1bdt2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rhj8v")
+}],
+"loop": true,
+"name": &"not pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3q610")
+}],
+"loop": true,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[node name="Button" type="Area2D" unique_id=1625364479]
+script = ExtResource("1_3q610")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2085697865]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_i7y4x")
+
+[node name="ButtonAnimation" type="AnimatedSprite2D" parent="." unique_id=244653627]
+position = Vector2(0, 2.0000076)
+scale = Vector2(0.06052778, 0.06052778)
+sprite_frames = SubResource("SpriteFrames_1bdt2")
+animation = &"not pressed"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

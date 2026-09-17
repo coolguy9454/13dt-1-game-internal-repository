@@ -2,6 +2,7 @@ extends Control
 
 @onready var level_2_button: Node = $Level2Button
 @onready var lv1_stars: Node = $L1Stars
+@onready var levels: Node = $/root/Levels
 
 
 
@@ -30,7 +31,9 @@ func _process(delta: float) -> void:
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels.tscn")
-
+	GameData.lv_count = 1
+	
 
 func _on_button_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels.tscn")
+	GameData.lv_count = 2

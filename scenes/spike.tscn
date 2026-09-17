@@ -7,11 +7,11 @@
 script = ExtResource("1_7a7y0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=15044618]
-position = Vector2(-9.536743e-07, -9.536743e-07)
-scale = Vector2(0.5817307, 0.5817308)
+position = Vector2(4.7683716e-07, 6.0000005)
+scale = Vector2(0.074388154, 0.07438816)
 texture = ExtResource("1_ljd5v")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1708323383]
-polygon = PackedVector2Array(-24, 27, 26, 27, 1, -19)
+polygon = PackedVector2Array(-23, 27, 23, 27, 0, -21)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -2,7 +2,7 @@ extends Control
 
 @onready var level: Node = $/root/Levels
 @onready var final_time: Node = $FinalTime
-@onready var lv1_timer_display: Node = $/root/Levels/CanvasLayer/L1TimerDisplay
+@onready var timer_display: Node = $/root/Levels/CanvasLayer/TimerDisplay
 @onready var death_count: Node = $/root/Levels/CanvasLayer/DeathCount
 @onready var final_death_count: Node = $FinalDeathCount
 @onready var star_require_1: Node = $RequirementsBackground/StarRequirement1
@@ -32,20 +32,34 @@ func _process(delta: float) -> void:
 	
 
 func show_results():
-	final_time.text = lv1_timer_display.text
+	show()
+	final_time.text = timer_display.text
 	final_death_count.text = death_count.text
 	
-	if float(final_time.text) <= 10.00:
-		star_require_2.text = "Complete level within 10s: ✅"
-		star_count += 1
-	else:
-		star_require_2.text = "Complete level within 10s: ❌"
-		
-	if int(final_death_count.text) == 0:
-		star_require_3.text = "Complete with no death: ✅"
-		star_count += 1
-	else:
-		star_require_3.text = "Complete with no death: ❌"
+	if GameData.lv_count == 1:
+		if float(final_time.text) <= 10.00:
+			star_require_2.text = "Complete level within 10s: ✅"
+			star_count += 1
+		else:
+			star_require_2.text = "Complete level within 10s: ❌"
+			
+		if int(final_death_count.text) == 0:
+			star_require_3.text = "Complete with no death: ✅"
+			star_count += 1
+		else:
+			star_require_3.text = "Complete with no death: ❌"
+			
+	elif GameData.lv_count == 2:
+		if float(final_time.text) <= 60.00:
+			star_require_2.text = "Complete level within 60s: ✅"
+			star_count += 1
+		else:
+			star_require_2.text = "Complete level within 60s: ❌"
+		if int(final_death_count.text) == 0:
+			star_require_3.text = "Complete with no death: ✅"
+			star_count += 1
+		else:
+			star_require_3.text = "Complete with no death: ❌"
 		
 	if star_count >= 1:
 		left_star.show()
@@ -59,27 +73,21 @@ func show_results():
 			
 			if star_count == 3:
 				right_star.show()
-				if GameData.best_stars_count < 3:	
+				if GameData.best_stars_count < 3:
 					GameData.best_stars_count = 3
 
 
 func _on_next_button_pressed() -> void:
-	get_tree().paused = false
 	GameData.lv_count += 1
-	player_1.global_position = l2_entry.global_position
-	player_2.global_position = l2_entry.global_position
-	camera.global_position = l2_entry.global_position
+	get_tree().paused = false
 	hide()
+	get_tree().reload_current_scene()
 	
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
-	level.get_tree().reload_current_scene()
+	get_tree().reload_current_scene()
 	
-	star_count = 0
-	left_star.hide()
-	middle_star.hide()
-	right_star.hide()
 
 
 func _on_exit_button_pressed() -> void:
