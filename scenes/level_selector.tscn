@@ -1143,5 +1143,14 @@ theme_override_font_sizes/font_size = 23
 text = "⭐⭐⭐"
 horizontal_alignment = 1
 
-[connection signal="pressed" from="Level1Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Level2Button" to="." method="_on_button_2_pressed"]
+[node name="L2Stars" type="Label" parent="." unique_id=528773287]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 263.0
+offset_right = 372.0
+offset_bottom = 299.0
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Level1Button" to="." method="_on_level_1_button_pressed"]
+[connection signal="pressed" from="Level2Button" to="." method="_on_level_2_button_pressed"]

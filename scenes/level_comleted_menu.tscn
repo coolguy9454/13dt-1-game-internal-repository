@@ -98,6 +98,8 @@ scale = Vector2(0.14882666, 0.14882666)
 texture = ExtResource("6_x4b16")
 
 [node name="NextButton" type="Button" parent="." unique_id=237017076]
+modulate = Color(1, 1, 0, 1)
+self_modulate = Color(1, 1, 0, 1)
 layout_mode = 0
 offset_left = 515.0
 offset_top = 546.0

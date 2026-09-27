@@ -1,31 +1,29 @@
 extends Area2D
 
+# Variables and constants
 @onready var welcome_text: Node = $WelcomeText
 @onready var player_1: Node = $/root/Levels/Player1
 @onready var player_2: Node = $/root/Levels/Player2
 
 var player_num: int = 0
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+const ZERO_PLAYER: int = 0
+const PLAYER_COUNT: int = 1
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# Display text when there are players near
 func _process(delta: float) -> void:
-	if player_num != 0:
+	if player_num != ZERO_PLAYER:
 		welcome_text.show()
 	else:
 		welcome_text.hide()
 		
 
-func _on_body_entered(body: Node2D) -> void:
-	
-	if body == player_1 or player_2:
-		player_num += 1
+# Detect how many players are in range
+func _on_body_entered(body: CharacterBody2D) -> void:
+	player_num += PLAYER_COUNT
 	
 
-func _on_body_exited(body: Node2D) -> void:
-	if body == player_1 or player_2:
-		player_num -= 1
+# Detect how many players have left the area
+func _on_body_exited(body: CharacterBody2D) -> void:
+	player_num -= PLAYER_COUNT

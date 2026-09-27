@@ -22,7 +22,7 @@ animations = [{
 "texture": ExtResource("5_yr8n5")
 }],
 "loop": false,
-"name": &"starter_animation",
+"name": &"starter animation",
 "speed": 5.0
 }]
 
@@ -46,7 +46,7 @@ script = ExtResource("1_bj6xj")
 position = Vector2(511, 438)
 scale = Vector2(0.2549213, 0.2549213)
 sprite_frames = SubResource("SpriteFrames_u3xmg")
-animation = &"starter_animation"
+animation = &"starter animation"
 
 [node name="MusicSwitch" type="CheckButton" parent="." unique_id=1768878229]
 visible = false
@@ -77,29 +77,15 @@ theme_override_fonts/font = SubResource("SystemFont_prbnr")
 theme_override_font_sizes/font_size = 30
 text = "PLAY"
 
-[node name="SoundEffectSwitch" type="CheckButton" parent="." unique_id=1544361663]
-visible = false
-layout_mode = 0
-offset_left = 800.0
-offset_top = 377.0
-offset_right = 946.0
-offset_bottom = 408.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-button_pressed = true
-text = "Sound Effect"
-
 [node name="ExitButton" type="Button" parent="." unique_id=2010466084]
 visible = false
 layout_mode = 0
-offset_left = 841.0
-offset_top = 427.0
-offset_right = 894.0
-offset_bottom = 467.0
+offset_left = 847.0
+offset_top = 403.0
+offset_right = 900.0
+offset_bottom = 443.0
 text = "Exit"
 
+[connection signal="toggled" from="MusicSwitch" to="." method="_on_music_switch_toggled"]
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

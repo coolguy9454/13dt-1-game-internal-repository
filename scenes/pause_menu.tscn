@@ -10,10 +10,6 @@ subpixel_positioning = 0
 font_names = PackedStringArray("Pixelated Elegance")
 subpixel_positioning = 0
 
-[sub_resource type="SystemFont" id="SystemFont_vt16c"]
-font_names = PackedStringArray("Pixelated Elegance")
-subpixel_positioning = 0
-
 [sub_resource type="SystemFont" id="SystemFont_7qm55"]
 font_names = PackedStringArray("Pixelated Elegance")
 subpixel_positioning = 0
@@ -42,10 +38,10 @@ color = Color(0, 0, 0, 0.29411766)
 
 [node name="ToLevelButton" type="Button" parent="PauseScreen" unique_id=1735294755]
 process_mode = 3
-offset_left = 430.0
-offset_top = 426.0
-offset_right = 753.0
-offset_bottom = 481.0
+offset_left = 420.0
+offset_top = 369.0
+offset_right = 743.0
+offset_bottom = 424.0
 theme_override_fonts/font = SubResource("SystemFont_1a20v")
 text = "Exit to Level Selector"
 
@@ -58,30 +54,19 @@ theme_override_fonts/font = SubResource("SystemFont_4oqnl")
 button_pressed = true
 text = "Music"
 
-[node name="SoundEffectButton" type="CheckButton" parent="PauseScreen" unique_id=123575185]
-offset_left = 483.0
-offset_top = 244.0
-offset_right = 678.0
-offset_bottom = 275.0
-theme_override_fonts/font = SubResource("SystemFont_vt16c")
-button_pressed = true
-text = "Sound Effect
-"
-flat = true
-
 [node name="ToHomepageButton" type="Button" parent="PauseScreen" unique_id=1109458348]
-offset_left = 451.0
-offset_top = 502.0
-offset_right = 735.0
-offset_bottom = 559.0
+offset_left = 441.0
+offset_top = 445.0
+offset_right = 725.0
+offset_bottom = 502.0
 theme_override_fonts/font = SubResource("SystemFont_7qm55")
 text = "Exit to Homepage"
 
 [node name="RestartButton" type="Button" parent="PauseScreen" unique_id=1330586901]
-offset_left = 411.0
-offset_top = 345.0
-offset_right = 770.0
-offset_bottom = 400.0
+offset_left = 401.0
+offset_top = 288.0
+offset_right = 760.0
+offset_bottom = 343.0
 theme_override_fonts/font = SubResource("SystemFont_n87rw")
 text = "Restart"
 
@@ -92,9 +77,28 @@ offset_left = 40.0
 offset_top = 36.0
 offset_right = 94.0
 offset_bottom = 87.0
-text = "||"
+
+[node name="PauseSymbol1" type="Polygon2D" parent="PauseControl/PauseButton" unique_id=307587886]
+position = Vector2(21.000004, 26)
+scale = Vector2(0.63694876, 0.63694876)
+offset = Vector2(-58.974888, -62.739243)
+polygon = PackedVector2Array(55, 47, 55, 78, 62, 78, 62, 47)
+
+[node name="PauseSymbol2" type="Polygon2D" parent="PauseControl/PauseButton/PauseSymbol1" unique_id=1251051645]
+position = Vector2(18.839813, 0)
+scale = Vector2(1.0137452, 1.0137452)
+offset = Vector2(-58.974888, -62.739243)
+polygon = PackedVector2Array(55, 47, 55, 78, 62, 78, 62, 47)
+
+[node name="ResumeSymbol" type="Polygon2D" parent="PauseControl/PauseButton" unique_id=1649070983]
+visible = false
+position = Vector2(25, 25.000004)
+scale = Vector2(1.2089932, 1.2089932)
+offset = Vector2(-11.486488, -22.297298)
+polygon = PackedVector2Array(7, 14, 7, 31, 20, 22)
 
 [connection signal="pressed" from="PauseScreen/ToLevelButton" to="." method="_on_to_level_button_pressed"]
+[connection signal="toggled" from="PauseScreen/MusicButton" to="." method="_on_music_button_toggled"]
 [connection signal="pressed" from="PauseScreen/ToHomepageButton" to="." method="_on_to_homepage_button_pressed"]
 [connection signal="pressed" from="PauseScreen/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="PauseControl/PauseButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="PauseControl/PauseButton" to="." method="_on_pause_button_pressed"]
